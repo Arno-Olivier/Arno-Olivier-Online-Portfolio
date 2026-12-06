@@ -933,5 +933,14 @@ html body .sh-art{cursor:default}
 /* Project pages (full-screen overlay) stay inside the same centred column */
 html body .sh-case{left:calc(50% - var(--cw) / 2)!important;right:auto!important;width:var(--cw)!important}
 </style>
+<style id="collage-fix">
+/* ML19 photo grid: place the 4 photos explicitly so Safari (iPhone/iPad) can't crop them */
+html body .sh-collage{display:block!important}
+html body .sh-collage img{position:absolute;width:48.35%!important;height:47.06%!important}
+html body .sh-collage img:nth-child(1){left:1.1%;top:1.96%}
+html body .sh-collage img:nth-child(2){left:50.55%;top:1.96%}
+html body .sh-collage img:nth-child(3){left:1.1%;top:50.98%}
+html body .sh-collage img:nth-child(4){left:50.55%;top:50.98%}
+</style>
 </body>
 </html>
