@@ -455,7 +455,10 @@ btn.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();
 v.addEventListener("pause",function(){if(!on&&v.currentTime>0){try{v.currentTime=0}catch(e){}}});
 if(window.IntersectionObserver)new IntersectionObserver(function(en){if(!en[0].isIntersecting)rest()},{threshold:0.05}).observe(tgt);
 tgt.addEventListener("pointerenter",function(e){if(e.pointerType&&e.pointerType!=="mouse")return;play()});
-tgt.addEventListener("pointerleave",function(){rest()});
+tgt.addEventListener("pointerleave",function(e){if(e&&e.pointerType&&e.pointerType!=="mouse")return;rest()});
+var lpt="mouse";tgt.addEventListener("pointerdown",function(e){lpt=e.pointerType||"mouse"});
+tgt.addEventListener("click",function(e){if(lpt==="mouse")return;if(e.target.closest&&e.target.closest(".sh-snd"))return;e.preventDefault();if(on&&!v.paused)rest();else play()});
+
 }
 function scan(){var l=document.querySelectorAll('img.sh-img[alt^="Luxury"]');for(var i=0;i<l.length;i++)build(l[i])}
 new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
@@ -916,6 +919,7 @@ html body .sh-row-title{font-size:min(44px, max(17px, calc(var(--cw) * var(--tre
 @container (max-width:600px){html body .sh-row-title>span{white-space:normal}}
 /* Project pages are switched off: pictures on the Work page are not clickable */
 html body .sh-art{cursor:default}
+html body .sh-art:has(.sh-img[alt^="Luxury"]){cursor:pointer}
 /* Project pages (full-screen overlay) stay inside the same centred column */
 html body .sh-case{left:calc(50% - var(--cw) / 2)!important;right:auto!important;width:var(--cw)!important}
 </style>
