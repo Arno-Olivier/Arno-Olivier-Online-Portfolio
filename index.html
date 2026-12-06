@@ -967,5 +967,15 @@ addEventListener("resize",q);if(document.fonts&&document.fonts.ready)document.fo
 if(mq.addEventListener)mq.addEventListener("change",q);
 var mo=new MutationObserver(function(){if(document.querySelector("#ao-intro .ao-name")){q();mo.disconnect()}});mo.observe(document.body,{childList:true,subtree:true});q();
 })()</script>
+<style id="laptop-full">
+/* Laptops and desktops only: page fills the whole screen width */
+@media (hover:hover) and (pointer:fine){
+  :root{--cw:calc(100vw - var(--sbw,0px))}
+  html body .sh-page{max-width:none}
+  html body .sh-row-wide .sh-row-desc{font-size:clamp(14px, calc(var(--cw) * 25 / 1180), 21px)!important}
+}
+</style>
+<script id="laptop-full-js">(function(){function sb(){var w=innerWidth-document.documentElement.clientWidth;document.documentElement.style.setProperty("--sbw",(w>0?w:0)+"px")}
+addEventListener("resize",sb);addEventListener("load",sb);new ResizeObserver(sb).observe(document.documentElement);sb()})()</script>
 </body>
 </html>
