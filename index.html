@@ -930,18 +930,25 @@ html{overflow-x:clip}
 <style id="img-fit">
 /* Project images: never taller than the screen below the nav bar */
 html body .sh-art.ao-fit,html body .sh-case-hero.ao-fit{max-width:calc((100svh - 45px) * var(--ao-ar));margin-left:auto!important;margin-right:auto!important}
+html body .sh-proj .sh-art.ao-fit{max-width:calc(max(240px,100svh - 45px - var(--ao-off,0px)) * var(--ao-ar))}
+html body .sh-row-wide .sh-row-desc{font-size:clamp(15px,min(1vw,2.2svh),22px)!important;line-height:1.4!important}
+html body .sh-row-title{font-size:clamp(24px,min(3.4cqw,5svh),44px)}
 </style>
 <script id="img-fit-js">(function(){
 var pending=false;
 function fit(){pending=false;
  var els=document.querySelectorAll(".sh-art,.sh-case-hero");
- for(var i=0;i<els.length;i++){var e=els[i],cs=getComputedStyle(e);
-  if(cs.aspectRatio==="auto"||e.dataset.aoAr)continue;
-  var m=cs.aspectRatio.match(/([\d.]+)\s*\/\s*([\d.]+)/),ar=m?(+m[1])/(+m[2]):parseFloat(cs.aspectRatio);
-  if(!ar||!isFinite(ar)){var r=e.getBoundingClientRect();if(!r.height)continue;ar=r.width/r.height}
-  e.dataset.aoAr=ar.toFixed(4);e.style.setProperty("--ao-ar",ar.toFixed(4));e.classList.add("ao-fit")}}
+ for(var i=0;i<els.length;i++){var e=els[i],cs=getComputedStyle(e),a=cs.aspectRatio;
+  var m=a&&a.match(/([\d.]+)\s*\/\s*([\d.]+)/),ar=m?(+m[1])/(+m[2]):parseFloat(a);
+  if(!ar||!isFinite(ar)){if(e.classList.contains("ao-fit"))e.classList.remove("ao-fit");continue}
+  var v=ar.toFixed(4);if(e.style.getPropertyValue("--ao-ar")!==v)e.style.setProperty("--ao-ar",v);
+  if(!e.classList.contains("ao-fit"))e.classList.add("ao-fit");
+  var pj=e.closest(".sh-proj"),row=pj&&pj.querySelector(".sh-row"),off=0;
+  if(row&&row.getBoundingClientRect().height>0){off=Math.max(0,Math.round(e.getBoundingClientRect().top-row.getBoundingClientRect().top))}
+  var o=off+"px";if(e.style.getPropertyValue("--ao-off")!==o)e.style.setProperty("--ao-off",o)}}
 function q(){if(!pending){pending=true;requestAnimationFrame(fit)}}
-new MutationObserver(q).observe(document.body,{childList:true,subtree:true});q();
+new MutationObserver(q).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["src","alt"]});q();
+addEventListener("resize",q);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(q);
 })()</script>
 </body>
 </html>
