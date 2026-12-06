@@ -927,5 +927,21 @@ html body .sh-hero .sh-good svg{width:clamp(24px,4.5svh,40px);height:clamp(24px,
 html{overflow-x:clip}
 @media (max-width:760px){html body .sh-row-title>span{white-space:normal}}
 </style>
+<style id="img-fit">
+/* Project images: never taller than the screen below the nav bar */
+html body .sh-art.ao-fit,html body .sh-case-hero.ao-fit{max-width:calc((100svh - 45px) * var(--ao-ar));margin-left:auto!important;margin-right:auto!important}
+</style>
+<script id="img-fit-js">(function(){
+var pending=false;
+function fit(){pending=false;
+ var els=document.querySelectorAll(".sh-art,.sh-case-hero");
+ for(var i=0;i<els.length;i++){var e=els[i],cs=getComputedStyle(e);
+  if(cs.aspectRatio==="auto"||e.dataset.aoAr)continue;
+  var m=cs.aspectRatio.match(/([\d.]+)\s*\/\s*([\d.]+)/),ar=m?(+m[1])/(+m[2]):parseFloat(cs.aspectRatio);
+  if(!ar||!isFinite(ar)){var r=e.getBoundingClientRect();if(!r.height)continue;ar=r.width/r.height}
+  e.dataset.aoAr=ar.toFixed(4);e.style.setProperty("--ao-ar",ar.toFixed(4));e.classList.add("ao-fit")}}
+function q(){if(!pending){pending=true;requestAnimationFrame(fit)}}
+new MutationObserver(q).observe(document.body,{childList:true,subtree:true});q();
+})()</script>
 </body>
 </html>
