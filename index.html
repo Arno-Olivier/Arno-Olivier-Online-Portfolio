@@ -955,5 +955,17 @@ html body .sh-tile.sh-big figcaption{max-width:94%}
   html body .sh-page{background:var(--sh-paper,#fff)}
 }
 </style>
+<script id="laptop-name-fit">(function(){
+/* Laptops only: shrink "Hi, I'm Arno" just enough to fit beside the photo */
+var mq=matchMedia("(hover:hover) and (pointer:fine)"),pend=false;
+function fit(){pend=false;var n=document.querySelector("#ao-intro .ao-name");if(!n)return;
+ n.style.removeProperty("font-size");if(!mq.matches)return;
+ var box=n.parentElement,cs=getComputedStyle(box),avail=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),w=n.scrollWidth;
+ if(avail>0&&w>avail){var fs=parseFloat(getComputedStyle(n).fontSize);n.style.setProperty("font-size",Math.floor(fs*avail/w*0.97)+"px","important")}}
+function q(){if(!pend){pend=true;requestAnimationFrame(fit)}}
+addEventListener("resize",q);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(q);
+if(mq.addEventListener)mq.addEventListener("change",q);
+var mo=new MutationObserver(function(){if(document.querySelector("#ao-intro .ao-name")){q();mo.disconnect()}});mo.observe(document.body,{childList:true,subtree:true});q();
+})()</script>
 </body>
 </html>
