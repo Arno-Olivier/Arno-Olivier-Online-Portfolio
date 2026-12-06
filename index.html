@@ -837,28 +837,6 @@ new MutationObserver(function(){
 }).observe(document.body,{childList:true,subtree:true,characterData:true});
 })();
 </script>
-<style id="gx-open-css">
-.gx-open-wrap{padding:14px clamp(16px,calc(var(--cw) * 2.6 / 100),28px) 0}
-.gx-open-wrap .sh-pill{cursor:pointer}
-</style>
-<script id="gx-open-js">
-(function(){
-function add(){
-  [].forEach.call(document.querySelectorAll("article.sh-proj"),function(a){
-    if(a.querySelector(".gx-open-wrap"))return;
-    var art=a.querySelector(".sh-art"),row=a.querySelector(".sh-row");
-    if(!art||!row||!art.querySelector("video"))return;
-    var w=document.createElement("div");w.className="gx-open-wrap";
-    var b=document.createElement("button");b.type="button";b.className="sh-pill sh-pill-solid";
-    b.textContent="View project pages →";
-    b.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();art.click();});
-    w.appendChild(b);row.insertAdjacentElement("afterend",w);
-  });
-}
-add();
-new MutationObserver(function(){add();}).observe(document.body,{childList:true,subtree:true});
-})();
-</script>
 <script id="vid-stop-js">
 (function(){
 function stop(){
