@@ -938,5 +938,22 @@ html body .sh-multi .sh-tile{container-type:inline-size}
 html body .sh-tile figcaption{font-size:clamp(7px,5.6cqw,12px);line-height:1.25;letter-spacing:.04em;padding:.3em .75em;left:5%;bottom:5%;max-width:84%;box-sizing:border-box}
 html body .sh-tile.sh-big figcaption{max-width:94%}
 </style>
+<style id="laptop-fit">
+/* Laptops and desktops only (mouse/trackpad). Phones and tablets (touch) never match this. */
+@media (hover:hover) and (pointer:fine){
+  /* 1. Intro statement and its "Recent & Interesting Projects" link fit on one screen */
+  html body .sh-hero{box-sizing:border-box;min-height:calc(100svh - 45px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(16px,5svh,72px) clamp(16px,2.6cqw,28px)!important}
+  html body .sh-hero .sh-bio-wrap{width:100%;margin:0 auto!important;padding:0!important}
+  html body .sh-hero .sh-bio{margin:0;font-size:clamp(26px,min(7.8cqw,8.5svh),116px)!important}
+  html body .sh-hero .sh-good{margin-top:clamp(16px,7svh,104px)!important;font-size:clamp(28px,min(5.2cqw,8svh),76px)!important}
+  html body .sh-hero .sh-good svg{width:clamp(24px,4.5svh,40px);height:clamp(24px,4.5svh,40px)}
+  /* 3. Tighter About section so it fits on smaller laptops */
+  html body .sh-about{padding-top:clamp(16px,3.5svh,56px)!important;padding-bottom:clamp(16px,3.5svh,56px)!important}
+  html body .sh-about-body .sh-lists{margin-top:clamp(14px,3svh,40px)!important;padding-top:clamp(10px,2svh,18px)!important}
+  /* 4. Light tint in the margins either side of the column */
+  html body .sh-root{background:color-mix(in srgb,var(--sh-paper,#fff) 95%,var(--sh-ink,#141414))}
+  html body .sh-page{background:var(--sh-paper,#fff)}
+}
+</style>
 </body>
 </html>
